@@ -5,11 +5,12 @@
 1. Push the repository to GitHub.
 2. Create a new Render Web Service.
 3. Set the root repository to the ScamShield repository.
-4. Use `pip install -r backend/requirements.txt`.
-5. Use `gunicorn --bind 0.0.0.0:$PORT backend.app:app`.
-6. Set `CORS_ALLOWED_ORIGINS` to the exact Vercel frontend origin.
-7. Set `FLASK_ENV=production`.
-8. Ensure `backend/models/sms.joblib` and `backend/models/url.joblib` are included in the repository or otherwise provided reproducibly.
+4. Confirm the service compute plan is `Free`; `render.yaml` pins it to Render's free web-service plan.
+5. Use `pip install -r backend/requirements.txt`.
+6. Use `gunicorn --bind 0.0.0.0:$PORT backend.app:app`.
+7. Set `CORS_ALLOWED_ORIGINS` to the exact Vercel frontend origin.
+8. Set `FLASK_ENV=production`.
+9. Ensure `backend/models/sms.joblib` and `backend/models/url.joblib` are included in the repository or otherwise provided reproducibly.
 
 Render free-tier instances can sleep when idle. The first request may take longer than the subsequent request.
 
